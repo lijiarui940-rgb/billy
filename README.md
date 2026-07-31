@@ -47,12 +47,42 @@ start.bat
 http://localhost:8080
 ```
 
-## 在线部署
+## 在线部署 (GitHub Pages)
 
-推送到 `main` 分支后，GitHub Actions 会自动部署到 GitHub Pages：
+### 一次性设置（仅需操作一次）
+
+1. 打开仓库设置页面：https://github.com/lijiarui940-rgb/billy/settings/pages
+2. **Source** 选择 **GitHub Actions**
+3. 保存设置
+
+设置完成后，每次推送到 `main` 分支将自动触发部署。
+
+### 在线访问地址
+
+部署完成后，网站将可通过以下地址访问：
 
 ```
 https://lijiarui940-rgb.github.io/billy/
+```
+
+### 手动触发部署
+
+在 GitHub 仓库页面，进入 **Actions** 标签页，选择 **Deploy to GitHub Pages** 工作流，点击 **Run workflow** 即可手动部署。
+
+## 其他部署方式
+
+### Vercel
+
+```bash
+npx vercel --prod
+```
+
+项目已包含 `vercel.json` 配置文件。
+
+### Netlify
+
+```bash
+npx netlify deploy --prod --dir .
 ```
 
 ## 项目结构

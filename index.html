@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="山岚 · 建筑师/摄影师。以克制的镜头，讲述光、结构与空间的故事。" />
+  <meta property="og:title" content="山岚 · 摄影作品集" />
+  <meta property="og:description" content="建筑师/摄影师的个人摄影作品集" />
+  <meta property="og:image" content="assets/images/og-cover.jpg" />
+  <title>山岚 · 个人摄影作品集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Noto+Sans+SC:wght@200;300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- 加载层 —— 魔法粒子聚合 -->
+  <div class="loader" id="loader">
+    <div class="loader__orbit">
+      <span class="loader__dot"></span>
+      <span class="loader__dot"></span>
+      <span class="loader__dot"></span>
+    </div>
+    <div class="loader__bar"></div>
+    <span class="loader__text">山岚</span>
+    <span class="loader__subtext">正在凝聚光影……</span>
+  </div>
+
+  <!-- 极光流动层 -->
+  <div class="aurora" id="aurora">
+    <span class="aurora__band aurora__band--1"></span>
+    <span class="aurora__band aurora__band--2"></span>
+    <span class="aurora__band aurora__band--3"></span>
+  </div>
+
+  <!-- 全局魔法粒子层 + 星座连线 -->
+  <canvas class="magic-bg" id="magicBg"></canvas>
+
+  <!-- 进度条 -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- 魔法光标 -->
+  <div class="magic-cursor" id="magicCursor"></div>
+  <div class="magic-cursor-trail" id="magicCursorTrail"></div>
+
+  <!-- 导航 -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__brand" data-link>
+      <span class="nav__brand-mark">山岚</span>
+      <span class="nav__brand-glow"></span>
+    </a>
+    <nav class="nav__menu" id="navMenu">
+      <a href="#home" class="nav__link is-active" data-link>首页</a>
+      <a href="#work" class="nav__link" data-link>作品</a>
+      <a href="#about" class="nav__link" data-link>关于</a>
+      <a href="#contact" class="nav__link" data-link>联系</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ====================== 首页 ====================== -->
+    <section class="hero" id="home">
+      <div class="hero__media">
+        <img src="assets/images/hero-bg.jpg" alt="山岚风景摄影" class="hero__img" />
+        <div class="hero__veil"></div>
+        <div class="hero__canvas" id="hero-canvas"></div>
+      </div>
+      <div class="hero__content">
+        <p class="hero__eyebrow reveal">个人摄影作品集</p>
+        <h1 class="hero__name reveal">山岚<span class="hero__period">。</span></h1>
+        <p class="hero__role reveal">建筑师 / 摄影师</p>
+        <a href="#work" class="hero__scroll reveal" data-link>
+          <span>向下探索</span>
+          <span class="hero__scroll-line"></span>
+        </a>
+      </div>
+      <div class="hero__corners">
+        <span class="hero__corner hero__corner--tl"></span>
+        <span class="hero__corner hero__corner--tr"></span>
+        <span class="hero__corner hero__corner--bl"></span>
+        <span class="hero__corner hero__corner--br"></span>
+      </div>
+    </section>
+
+    <!-- ====================== 作品集 ====================== -->
+    <section class="work" id="work">
+      <div class="section-head section-head--3d">
+        <span class="section-head__index">01</span>
+        <h2 class="section-head__title reveal">作品集</h2>
+        <p class="section-head__sub reveal">四个系列，四重观看世界的方式。</p>
+        <span class="section-head__line"></span>
+      </div>
+
+      <!-- 项目 1 -->
+      <article class="project" id="project-urban">
+        <header class="project__head">
+          <div class="project__meta reveal">
+            <span class="project__num">01</span>
+            <span class="project__year">2024</span>
+          </div>
+          <h3 class="project__title reveal">城市建筑</h3>
+          <p class="project__desc reveal">在钢铁与玻璃的森林里，寻找几何的秩序与城市的呼吸。每一座建筑都是一首凝固的诗，我用镜头解读它的韵律。</p>
+        </header>
+        <div class="grid grid--urban">
+          <figure class="grid__item grid__item--lg reveal-img" data-caption="城市建筑 · 玻璃立面">
+            <img src="assets/images/urban-1.jpg" alt="现代摩天楼玻璃立面" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--tall reveal-img" data-caption="城市建筑 · 光影结构">
+            <img src="assets/images/urban-2.jpg" alt="粗野主义混凝土建筑" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--sm reveal-img" data-caption="城市建筑 · 城市网格">
+            <img src="assets/images/urban-3.jpg" alt="城市网格夜景" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--wide reveal-img" data-caption="城市建筑 · 钢桥结构">
+            <img src="assets/images/urban-4.jpg" alt="钢结构悬索桥" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--tall reveal-img" data-caption="城市建筑 · 旋转楼梯">
+            <img src="assets/images/urban-5.jpg" alt="旋转楼梯俯视" loading="lazy" />
+          </figure>
+        </div>
+      </article>
+
+      <!-- 项目 2 -->
+      <article class="project" id="project-wild">
+        <header class="project__head">
+          <div class="project__meta reveal">
+            <span class="project__num">02</span>
+            <span class="project__year">2023</span>
+          </div>
+          <h3 class="project__title reveal">旷野遐想</h3>
+          <p class="project__desc reveal">当人迹退去，天地归静。旷野不说话，却教会我倾听。在无边的留白中，万物自有其沉静的力量。</p>
+        </header>
+        <div class="grid grid--wild">
+          <figure class="grid__item grid__item--wide reveal-img" data-caption="旷野遐想 · 孤树晨雾">
+            <img src="assets/images/wild-1.jpg" alt="雾中山丘孤树" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--tall reveal-img" data-caption="旷野遐想 · 沙丘光影">
+            <img src="assets/images/wild-2.jpg" alt="沙漠沙丘长影" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--sm reveal-img" data-caption="旷野遐想 · 静湖倒影">
+            <img src="assets/images/wild-3.jpg" alt="雾湖倒影" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--lg reveal-img" data-caption="旷野遐想 · 冰瀑雪境">
+            <img src="assets/images/wild-4.jpg" alt="冰封瀑布" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--tall reveal-img" data-caption="旷野遐想 · 雾林光束">
+            <img src="assets/images/wild-5.jpg" alt="雾林光束" loading="lazy" />
+          </figure>
+        </div>
+      </article>
+
+      <!-- 项目 3 -->
+      <article class="project" id="project-light">
+        <header class="project__head">
+          <div class="project__meta reveal">
+            <span class="project__num">03</span>
+            <span class="project__year">2024</span>
+          </div>
+          <h3 class="project__title reveal">建筑光影</h3>
+          <p class="project__desc reveal">光是建筑的灵魂。当光线穿过混凝土的缝隙，时间便有了形状。我追逐那些转瞬即逝的光影对话。</p>
+        </header>
+        <div class="grid grid--light">
+          <figure class="grid__item grid__item--lg reveal-img" data-caption="建筑光影 · 柱廊投影">
+            <img src="assets/images/light-1.jpg" alt="柱廊光影" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--tall reveal-img" data-caption="建筑光影 · 楼梯条纹">
+            <img src="assets/images/light-2.jpg" alt="楼梯斜影" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--sm reveal-img" data-caption="建筑光影 · 光束圣堂">
+            <img src="assets/images/light-3.jpg" alt="建筑内部光束" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--wide reveal-img" data-caption="建筑光影 · 百叶节奏">
+            <img src="assets/images/light-4.jpg" alt="百叶立面阴影" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--tall reveal-img" data-caption="建筑光影 · 单道光墙">
+            <img src="assets/images/light-5.jpg" alt="墙面单道光" loading="lazy" />
+          </figure>
+        </div>
+      </article>
+
+      <!-- 项目 4 -->
+      <article class="project" id="project-life">
+        <header class="project__head">
+          <div class="project__meta reveal">
+            <span class="project__num">04</span>
+            <span class="project__year">2023</span>
+          </div>
+          <h3 class="project__title reveal">生活碎片</h3>
+          <p class="project__desc reveal">那些被忽略的日常瞬间，藏着生活最真实的质感。一杯咖啡、一把伞、一个等待的背影，都是时间的注脚。</p>
+        </header>
+        <div class="grid grid--life">
+          <figure class="grid__item grid__item--wide reveal-img" data-caption="生活碎片 · 雨夜街道">
+            <img src="assets/images/life-1.jpg" alt="雨夜街道行人" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--tall reveal-img" data-caption="生活碎片 · 晨光咖啡">
+            <img src="assets/images/life-2.jpg" alt="窗边咖啡" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--sm reveal-img" data-caption="生活碎片 · 旧书店">
+            <img src="assets/images/life-3.jpg" alt="旧书店内部" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--lg reveal-img" data-caption="生活碎片 · 黎明月台">
+            <img src="assets/images/life-4.jpg" alt="空旷月台" loading="lazy" />
+          </figure>
+          <figure class="grid__item grid__item--tall reveal-img" data-caption="生活碎片 · 窗边书页">
+            <img src="assets/images/life-5.jpg" alt="窗边捧书双手" loading="lazy" />
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ====================== 关于我 ====================== -->
+    <section class="about" id="about">
+      <div class="section-head section-head--3d">
+        <span class="section-head__index">02</span>
+        <h2 class="section-head__title reveal">关于我</h2>
+        <span class="section-head__line"></span>
+      </div>
+      <div class="about__body">
+        <div class="about__portrait-wrap reveal-img">
+          <div class="about__portrait">
+            <img src="assets/images/avatar.jpg" alt="山岚个人头像" />
+            <span class="about__name-tag">山岚 · Shan Lan</span>
+          </div>
+          <span class="about__ring about__ring--1"></span>
+          <span class="about__ring about__ring--2"></span>
+          <span class="about__orb about__orb--1"></span>
+          <span class="about__orb about__orb--2"></span>
+          <span class="about__rune about__rune--1">✦</span>
+          <span class="about__rune about__rune--2">◇</span>
+          <span class="about__rune about__rune--3">✧</span>
+          <span class="about__rune about__rune--4">◈</span>
+          <span class="about__rune about__rune--5">✩</span>
+          <span class="about__rune about__rune--6">⬡</span>
+        </div>
+        <div class="about__text">
+          <p class="reveal">我是一名建筑师，也是一名摄影师。这两种身份看似不同，却在我眼中共享同一种语言——关于光、结构与空间的对话。</p>
+          <p class="reveal">建筑教会我用理性的眼光审视世界，而摄影让我学会用感性的方式去感受它。每一次按下快门，都是一次对秩序与偶然的平衡：在城市的几何线条中寻找诗意，在旷野的留白里倾听沉默，在光影的交错处捕捉时间流逝的痕迹。</p>
+          <p class="reveal">我相信，好的摄影不是记录所见，而是揭示所感。十年来，我的镜头始终游走在建筑的严谨与自然的混沌之间。从清晨第一缕光照亮混凝土立面，到暮色中城市灯火渐次亮起，我试图用最克制的画面，讲述最丰盛的故事。</p>
+          <p class="reveal">摄影于我，是一种持续的自我训练——训练眼睛去看见，训练心灵去安静。在这个图像泛滥的时代，我更愿意慢下来，等待那个光线、情绪与构图同时抵达的瞬间。那些瞬间稀少而珍贵，值得被认真对待。</p>
+          <p class="reveal">如果你也相信影像的力量，欢迎与我同行。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== 联系方式 ====================== -->
+    <section class="contact" id="contact">
+      <div class="section-head section-head--3d">
+        <span class="section-head__index">03</span>
+        <h2 class="section-head__title reveal">联系方式</h2>
+        <p class="section-head__sub reveal">合作、交流，或只是聊聊光的故事。</p>
+        <span class="section-head__line"></span>
+      </div>
+      <div class="contact__body">
+        <form class="form" id="contactForm" novalidate>
+          <div class="form__field">
+            <label for="name">姓名</label>
+            <input type="text" id="name" name="name" placeholder="你的名字" required />
+            <span class="form__glow"></span>
+          </div>
+          <div class="form__field">
+            <label for="email">邮箱</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+            <span class="form__glow"></span>
+          </div>
+          <div class="form__field">
+            <label for="message">留言</label>
+            <textarea id="message" name="message" rows="5" placeholder="想对我说的话……" required></textarea>
+            <span class="form__glow"></span>
+          </div>
+          <button type="submit" class="form__submit">
+            <span class="form__submit-bg"></span>
+            <span class="form__submit-text">发送留言</span>
+            <span class="form__submit-arrow">→</span>
+          </button>
+          <p class="form__status" id="formStatus" aria-live="polite"></p>
+        </form>
+
+        <!-- 3D 翻转成功卡片 -->
+        <div class="form-success" id="formSuccess">
+          <div class="form-success__inner">
+            <div class="form-success__front">
+              <span class="form-success__icon">✓</span>
+              <h4 class="form-success__title">留言已送达</h4>
+              <p class="form-success__text">感谢你的留言，我会尽快回复。</p>
+              <span class="form-success__ring"></span>
+            </div>
+            <div class="form-success__back">
+              <span class="form-success__icon-back">✦</span>
+              <p class="form-success__back-text">光影不息</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="social">
+          <p class="social__label">关注 / 联系</p>
+          <ul class="social__list">
+            <li>
+              <a href="#" class="social__link" data-social="QQ">
+                <span class="social__icon" aria-hidden="true">Q</span>
+                <span class="social__info">
+                  <span class="social__name">QQ</span>
+                  <span class="social__handle">@shanlan_studio</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="social__link" data-social="WeChat">
+                <span class="social__icon" aria-hidden="true">W</span>
+                <span class="social__info">
+                  <span class="social__name">WeChat</span>
+                  <span class="social__handle">ShanLanPhoto</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="social__link" data-social="Behance">
+                <span class="social__icon" aria-hidden="true">B</span>
+                <span class="social__info">
+                  <span class="social__name">Behance</span>
+                  <span class="social__handle">behance.net/shanlan</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+          <div class="social__divider"></div>
+          <p class="social__email">shanlan@studio.photo</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <span class="footer__brand">山岚 · Shan Lan</span>
+      <p class="footer__copy">© <span id="year"></span> 山岚摄影工作室 · 保留所有权利</p>
+      <a href="#home" class="footer__top" data-link>
+        <span class="footer__top-text">返回顶部</span>
+        <span class="footer__top-arrow">↑</span>
+        <span class="footer__top-ring"></span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- 图片灯箱 -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <span class="lightbox__aura"></span>
+    <canvas class="lightbox__orbit" id="lightboxOrbit"></canvas>
+    <button class="lightbox__close" id="lightboxClose" aria-label="关闭">×</button>
+    <button class="lightbox__prev" id="lightboxPrev" aria-label="上一张">‹</button>
+    <figure class="lightbox__figure">
+      <img src="" alt="" id="lightboxImg" />
+      <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox__next" id="lightboxNext" aria-label="下一张">›</button>
+  </div>
+
+  <script src="assets/js/three-scene.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
